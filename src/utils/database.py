@@ -19,7 +19,20 @@ class EGToken(Model):
         database = db
 
 
+class Consent(Model):
+    user_id = BigIntegerField(unique=True)
+    name = CharField()
+    id_code = CharField()
+    sha256 = CharField()
+    issued_at = DateTimeField()
+    accepted_at = DateTimeField(null=True)
+
+    class Meta:
+        table_name = "consent"
+        database = db
+
+
 def connect():
     db.connect()
     print("Connected to DB!")
-    db.create_tables([EGToken])
+    db.create_tables([EGToken, Consent])

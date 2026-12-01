@@ -12,6 +12,7 @@ dependencies = [
     "pyjwt>=2.15.1",
     "python-dotenv>=1.2.4",
     "python-ldap>=3.4.8",
+    "reportlab>=5.1.3",
     "typing-extensions>=4.16.0",
     "Unidecode>=1.4.0",
 ]
