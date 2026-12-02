@@ -10,6 +10,7 @@ from src.cogs.CSR import CSR
 from src.cogs.ElGamalAuthentication import ElGamalAuthentication
 from src.cogs.account import Account
 from src.cogs.consent import ConsentAgreement
+from src.cogs.election import Election
 from src.cogs.hpke import BotHPKE
 from src.cogs.schnorr import Schnorr
 from src.cogs.shoup import Shoup
@@ -154,5 +155,6 @@ bot.add_cog(BotHPKE(bot))
 bot.add_cog(Shoup(bot))
 bot.add_cog(Schnorr(bot))
 bot.add_cog(ConsentAgreement(bot))
+bot.add_cog(Election(bot))
 
 bot.run(Client.TOKEN)

@@ -12,3 +12,7 @@ venv/
 
 # CA database
 serverdata/ca/
+
+# Election keys and ballots
+serverdata/election/
+serverdata/elections/

@@ -9,6 +9,7 @@ dependencies = [
     "nextcord>=3.2.0",
     "peewee>=4.5.3",
     "pycryptodome>=4.1.0",
+    "pyivxv>=0.0.1a6",
     "pyjwt>=2.15.1",
     "python-dotenv>=1.2.4",
     "python-ldap>=3.4.8",

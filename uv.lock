@@ -997,6 +997,20 @@ wheels = [
 ]
 
 [[package]]
+name = "pyivxv"
+version = "0.0.1a6"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "fastecdsa" },
+    { name = "pyasn1" },
+    { name = "pyasn1-modules" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/80/a1/2092a936c31fd98176f9f3462c62989b545245ae7a3f50a7a87f45e5385b/pyivxv-0.0.1a6.tar.gz", hash = "sha256:aef175c5f368c17b6556ea417ea984262193f945e8763ab3488f9bd0a263b1c4", size = 11250, upload-time = "2026-03-21T15:34:06.263Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/53/e3/f430112f2869eebf6ee1e60d97a8f8eb21ae51f5ff12f7214379b4ac48a8/pyivxv-0.0.1a6-py3-none-any.whl", hash = "sha256:75c2bae81746862dc483da73455748d8677c55780d343f78fef45a3d4fc469c9", size = 12937, upload-time = "2026-03-21T15:34:05.12Z" },
+]
+
+[[package]]
 name = "pyjwt"
 version = "2.15.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1048,6 +1062,7 @@ dependencies = [
     { name = "nextcord" },
     { name = "peewee" },
     { name = "pycryptodome" },
+    { name = "pyivxv" },
     { name = "pyjwt" },
     { name = "python-dotenv" },
     { name = "python-ldap" },
@@ -1064,6 +1079,7 @@ requires-dist = [
     { name = "nextcord", specifier = ">=3.2.0" },
     { name = "peewee", specifier = ">=4.5.3" },
     { name = "pycryptodome", specifier = ">=4.1.0" },
+    { name = "pyivxv", specifier = ">=0.0.1a6" },
     { name = "pyjwt", specifier = ">=2.15.1" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "python-ldap", specifier = ">=3.4.8" },
