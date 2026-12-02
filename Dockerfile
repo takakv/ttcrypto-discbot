@@ -1,6 +1,8 @@
 # syntax=docker/dockerfile:1
 
 ARG PYTHON_IMAGE=python:3.14-slim-trixie
+# Parallel C/C++ compile jobs. Each can use several hundred MB of RAM.
+ARG BUILD_JOBS=1
 
 
 FROM ghcr.io/astral-sh/uv:latest AS uv
@@ -36,11 +38,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 ARG LIBCDOC_REF=master
+ARG BUILD_JOBS
 RUN git clone --depth=1 --branch "${LIBCDOC_REF}" https://github.com/open-eid/libcdoc.git /src
 
 WORKDIR /src
 RUN cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/cdoc \
-    && cmake --build build --parallel "$(nproc)" \
+    && cmake --build build --parallel "${BUILD_JOBS}" \
     && cmake --install build
 
 
@@ -54,6 +57,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 ARG LIBDIGIDOCPP_REF=master
 ARG XMLSEC_VERSION=1.3.12
+ARG BUILD_JOBS
 RUN git clone --depth=1 --branch "${LIBDIGIDOCPP_REF}" https://github.com/open-eid/libdigidocpp.git /src
 
 WORKDIR /xmlsec
@@ -66,14 +70,14 @@ RUN curl -fsSL "https://github.com/lsh123/xmlsec/releases/download/${XMLSEC_VERS
         --without-gnutls --without-gcrypt --without-nss \
         --enable-openssl3-engines --without-libltdl --without-libxslt \
         --disable-apps --enable-static-linking \
-    && make -j"$(nproc)" && make install
+    && make -j"${BUILD_JOBS}" && make install
 
 WORKDIR /src
 RUN PKG_CONFIG_PATH=/opt/xmlsec1-static/lib/pkgconfig \
     cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/digidoc \
         -DCMAKE_DISABLE_FIND_PACKAGE_SWIG=YES -DCMAKE_DISABLE_FIND_PACKAGE_Doxygen=YES \
         -DCMAKE_DISABLE_FIND_PACKAGE_Boost=YES -DBUILD_TESTING=OFF \
-    && cmake --build build --parallel "$(nproc)" \
+    && cmake --build build --parallel "${BUILD_JOBS}" \
     && cmake --install build
 
 
@@ -94,6 +98,7 @@ COPY --from=cdoc /opt/cdoc/bin/cdoc-tool /usr/local/bin/cdoc-tool
 COPY --from=cdoc /opt/cdoc/lib/libcdoc.so* /usr/local/lib/
 
 COPY --from=digidoc /opt/digidoc /opt/digidoc
+COPY --from=digidoc /etc/opt/digidoc /etc/opt/digidoc
 RUN ln -s /opt/digidoc/bin/digidoc-tool /usr/local/bin/digidoc-tool \
     && echo /opt/digidoc/lib > /etc/ld.so.conf.d/digidoc.conf
 RUN ldconfig
